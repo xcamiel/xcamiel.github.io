@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Higgs Is Yours</title>
+<meta name="description" content="Which Higgs is yours? 80 duels, only one stays. A Death Stranding fan quiz">
+<meta property="og:title" content="Pick your poison">
+<meta property="og:description" content="Which Higgs is yours? 80 duels, only one stays">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xcamiel.github.io/">
+<meta property="og:image" content="https://xcamiel.github.io/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://xcamiel.github.io/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
+<style>
+:root{--bg:#000;--pan:#161617;--ink:#f5f5f7;--dim:#8e8e93;--red:#e8352b;--sea:#f5f5f7;--gold:#d6a645;--f:"Inter Tight",-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:400 17px/1.5 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font:300 clamp(36px,5.4vw,64px)/1.06 var(--f);letter-spacing:-.025em;margin:0;text-wrap:balance;outline:0}
+h3{font-size:26px;letter-spacing:-.015em;margin-bottom:18px}h4{font-size:17px;font-weight:400;margin:24px 0 10px}p{margin:0;max-width:60ch}img{display:block;max-width:100%}b,strong{font-weight:500}
+button{font:400 17px/1.25 var(--f);color:var(--ink);cursor:pointer;min-height:46px;border:0;border-radius:99px;padding:11px 24px;background:var(--pan);transition:background .2s,opacity .2s}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.go{background:var(--ink);color:#000;font-weight:500}.go:hover{background:#fff}.ghost{background:none;padding-inline:8px;color:var(--dim)}.ghost:hover{color:var(--ink)}
+section{padding:clamp(34px,6vw,72px) max(5vw,18px);max-width:1080px;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:28px}
+.dim{color:var(--dim)}.sm{font-size:14px}
+.by{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;color:var(--dim);font-size:14px;max-width:none}.by b{color:var(--ink);font-weight:400;margin-left:-13px}.by a{color:var(--dim);text-decoration:none;padding:10px 0;pointer-events:auto}.by a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="lg" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+<div id="start">
+<style>
+#start{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;display:flex;flex-direction:column}
+#tri{flex:1 1 0;min-height:0;display:flex;gap:2px}
+.pane{position:relative;flex:1 1 0;overflow:hidden;transition:flex-grow .8s cubic-bezier(.22,.8,.2,1),opacity .5s}
+.pane img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.pane img.on{opacity:1}
+.pane span{position:absolute;bottom:14px;left:18px;z-index:1;font-size:14px;text-shadow:0 0 12px #000,0 0 3px #000c}
+@media(hover:hover){#tri:hover .pane{flex-grow:.72;opacity:.5}#tri .pane:hover{flex-grow:1.9;opacity:1}}
+#hero{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(24px,4.4vh,44px) 18px 10px}
+#hero h1{font-size:clamp(38px,5.6vw,76px)}
+#hero p.l{text-wrap:balance;color:var(--dim);font-size:clamp(16px,1.5vw,20px);margin:10px 0 22px}
+#hero .go{padding:14px 34px;font-size:18px}#hero .by{justify-content:center;margin-top:14px}
+@media(max-width:560px){.pane span{left:10px;bottom:10px;font-size:13px}}
+</style>
+<div id="tri" aria-hidden="true"></div>
+<div id="hero"><h1 lang="en">Pick your poison</h1>
+<p class="l" data-ru="Какой Хиггс твой? 80 дуэлей, останется только один">Which Higgs is yours? 80 duels, only one stays</p>
+<button class="go" id="all" data-ru="Пройти тест">Start the quiz</button>
+<p class="by">Made by <a class="me" href="https://x.com/xcamiel_" target="_blank" rel="noopener" aria-label="xcamiel_ on X">@xcamiel_ <span>on X</span></a><span class="ph">Freecam photos by <a href="https://x.com/lonesomecryptid" target="_blank" rel="noopener">@lonesomecryptid</a> and <a href="https://x.com/ChiralGhoul" target="_blank" rel="noopener">@ChiralGhoul <i>on X</i></a></span><a href="#" id="mine" hidden>Past results</a></p></div>
+</div>
+
+<style>
+#quiz{height:100vh;height:100svh;min-height:420px;display:flex;flex-direction:column;gap:10px;padding:14px 16px 8px;max-width:1400px}
+#bar{height:6px;background:#3a171b;border-radius:3px;flex:none;overflow:hidden}#bar i{display:block;height:100%;background:linear-gradient(90deg,#7a1016,#e2323a);transition:width .3s}
+#foot2{display:flex;justify-content:space-between;align-items:center;flex:none}#foot2 button{min-height:44px;padding-block:6px}
+#duel{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px}
+#duel.col{flex-direction:column}
+#duel button{padding:0;background:none;overflow:hidden;min-height:0;flex:none}
+#duel img,#duel video{display:block;width:100%;height:100%;pointer-events:none}
+@media(hover:hover){#duel button:hover{box-shadow:0 0 0 2px var(--red),0 0 44px #d3222a66}}
+</style>
+<section id="quiz" hidden>
+<div id="bar" role="img"><i></i></div>
+<div id="duel"><button id="a"></button><button id="b"></button></div>
+<div id="foot2"><button class="ghost" id="back"></button><span class="dim" id="lab"></span></div>
+</section>
+
+<style>
+#res{position:relative}#res #top{padding-top:56px}#top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 44px;align-items:center}
+@media(max-width:620px){#top{grid-template-columns:minmax(0,1fr)}#ring{max-width:270px;margin:auto}}
+#ring{width:100%;display:block}#ring text{font:800 60px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;fill:var(--ink);text-anchor:middle}
+#ring text+text{font:600 17px "Sofia Sans",sans-serif;fill:var(--dim)}
+#leg{list-style:none;margin:20px 0 0;padding:0}#leg li{display:flex;gap:10px;align-items:center;font-weight:600;padding:4px 0}#leg i{width:16px;height:16px;border-radius:3px;flex:none}#leg span{margin-left:auto;white-space:nowrap}
+#sw{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#sw button{min-height:44px;padding:8px 16px;font-size:16px}#sw button[aria-pressed=true]{background:var(--ink);color:#1a0a06}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 56px}
+.m{margin-bottom:14px}.m div{display:flex;justify-content:space-between;gap:12px;font-weight:600}.m span+span{white-space:nowrap}.m small{font-size:14px}
+.m i{display:block;height:12px;background:var(--pan);border-radius:2px;margin-top:5px;overflow:hidden}.m b{display:block;height:100%}
+.ts h4:first-child{margin-top:0}
+#duel button{transition:transform .26s,opacity .26s}#duel .won{box-shadow:0 0 0 3px var(--ink),0 0 80px #d3222acc;transform:scale(1.05);z-index:1}#duel .lost{opacity:0;transform:scale(.94)}
+.big{font-size:clamp(34px,5vw,48px);margin-bottom:18px}.more{padding-bottom:0!important}#res .cols h3,#emo~h3,#res section>h3{font-size:26px}#mf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#duo{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}#duo figure{margin:0;flex:var(--a) 1 calc(var(--a)*200px);max-width:calc(var(--a)*440px)}#cardbox{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;margin-top:28px}#card{width:min(100%,420px);border-radius:6px}#cardbox>div{flex:1 1 260px}
+#duo img,#duo video,#card{box-shadow:0 18px 70px #7a1016a6}#con p{padding:14px 16px;background:var(--pan);border-radius:4px;max-width:none;margin-bottom:10px}#duo img,#duo video{display:block;width:100%;height:auto;border-radius:4px}#duo figcaption{margin-top:6px}
+#say p+p,#find p+p{margin-top:12px}
+#emo>div{margin-bottom:30px}#emo h4{display:flex;justify-content:space-between;gap:12px;margin:0 0 10px;font-size:22px}#emo h4 span{font-size:17px;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}@media(max-width:620px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}#mf{grid-template-columns:repeat(2,minmax(0,1fr))}}.face{aspect-ratio:1;border-radius:4px;background:url(faces.jpg) 0 0/1000% auto;border-bottom:4px solid var(--c)}
+.d{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;margin-bottom:14px;font-weight:600}.d>span+span{text-align:right}.d i{grid-column:1/-1;position:relative;height:12px;background:var(--pan);border-radius:2px;overflow:hidden}.d i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--dim)}.d b{position:absolute;top:0;bottom:0}.d small{grid-column:1/-1;font-weight:400;font-size:15px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+
+</style>
+<style>
+#pick{max-width:1200px}#pbar{position:sticky;top:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;z-index:2}#pbar b{font-size:20px;margin-right:auto}#ok:disabled{box-shadow:none;background:var(--pan);color:var(--dim);cursor:default}
+#grid{display:flex;flex-wrap:wrap;gap:8px}#grid::after{content:"";flex:99 1 0}#grid button{padding:0;min-height:0;flex:var(--a) 1 calc(var(--a)*150px);aspect-ratio:var(--a);overflow:hidden;opacity:.86}#grid img{width:100%;height:100%;display:block}
+#grid button{position:relative}#grid button[aria-pressed=true]{opacity:1}#grid button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:5px solid var(--red);border-radius:4px}
+</style>
+<section id="pick" hidden><h2 class="big" id="ph"></h2><p style="margin-top:10px" data-ru="Это победители твоих дуэлей. Возьми самых-самых, они и пойдут на вылет">These won your duels. Pick the best of the best for the knockout</p>
+<div id="pbar"><b id="pn"></b><button class="ghost" id="pb" data-ru="Назад">Back</button><button id="rnd" data-ru="Добрать случайно">Fill at random</button><button class="go" id="ok" data-ru="В финал">To the final</button></div>
+<div id="grid"></div></section>
+<div id="res" hidden>
+<section id="top"><svg id="ring" viewBox="0 0 220 220" role="img"></svg><div><h2 id="rt" tabindex="-1"></h2><p id="rs" style="margin-top:12px"></p><div id="grd"></div><ul id="leg"></ul><div id="sw"><button id="s1" data-ru="Это прохождение">This run</button><button id="s2"></button></div></div></section>
+<section><h2 class="big" data-ru="Твой кадр">Your pick</h2><div id="duo"></div></section>
+<section id="main"><h2 class="big" id="mt"></h2><div id="mf"></div></section>
+<section><h2 class="big" data-ru="Эмоции, которые тебя цепляют">Emotions that get to you</h2><p class="dim" data-ru="Чем длиннее штрихи, тем чаще ты выбираешь эту эмоцию">The longer the lines, the more often you pick that emotion</p><svg id="prof" viewBox="-10 0 540 440" role="img"></svg></section>
+<section class="more"><h2 class="big" style="margin-top:18px" data-ru="Подробнее">In detail</h2></section>
+<section><div class="cols"><div id="say"><h3 data-ru="Портрет твоего вкуса">Your taste</h3><div id="tx"></div></div><div><h3 data-ru="Кто кого">Head to head</h3><div id="h2h"></div><div id="pv"></div></div></div></section>
+
+<section><h3 data-ru="Другие эмоции, которые ты выбираешь">Other emotions you go for</h3><p class="dim sm" style="margin:-6px 0 18px"><span data-ru="Процент: как часто ты берешь эту эмоцию, когда у соперника ее нет. Полоска под лицом:">Percentage: how often you pick this emotion when the rival doesn't have it. The strip under each face:</span> <b style="color:var(--gold)">DS1</b>, <b style="color:var(--sea)">Beach</b>, <b style="color:var(--red)">Mecha</b></p><div id="emo"></div></section>
+<section><div class="cols"><div><h3 data-ru="Что решает кроме самого Хиггса">What matters besides Higgs himself</h3><div id="find"></div></div><div><h3 data-ru="Каким он тебе нравится">How you like him</h3><div id="con"></div></div></div></section>
+<section><p class="dim sm"><span data-ru="Финал в проценты не входит.">The final doesn't count towards the percentages.</span> <span id="inf" data-ru="Влияние черт считается с поправкой на любимчика: если он часто побеждает, его черты не становятся важнее только из-за этого">Traits are adjusted for your favourite: if he wins a lot, his traits don't look more important just because of that</span></p>
+<div class="row"><button class="go" id="share"></button><button class="ghost" id="again" data-ru="Пройти заново">Play again</button><button class="ghost" id="home" data-ru="На главную">Home</button></div>
+<div id="cardbox" hidden><img id="card" alt="Result card"><div><h3 data-ru="Твоя карточка">Your card</h3><p id="cardmsg"></p><div class="row"><button class="go" id="dl" hidden></button><button id="cp"></button></div></div></div></section>
+</div>
+<style>
+#quiz{gap:12px;padding:0 16px 6px}#bar{height:2px;background:#2c2c2e;border-radius:0;margin:0 -16px 4px}#bar i{background:var(--ink)}#lab{font-size:14px}#foot2 button{font-size:15px}
+#duel button{border-radius:10px;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s}
+@media(hover:hover){#duel button:hover{box-shadow:none}#duel:hover button:not(:hover){opacity:.5}}
+#duel .won{box-shadow:none;transform:scale(1.025);opacity:1!important}#duel .lost{opacity:0!important;transform:scale(.97)}
+#pick>p{color:var(--dim)}#pbar{padding:16px 0}#pbar b{font-weight:400;font-size:17px}#grid{gap:4px}#grid button{border-radius:6px;opacity:1}#grid button[aria-pressed=true]::after{border:3px solid var(--ink);border-radius:6px;box-shadow:none}#grid:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.45}
+#res #top{padding-top:clamp(56px,9vw,110px);grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:36px 72px}#rt{font-size:clamp(44px,7vw,84px)}#rs{color:var(--dim)}
+@media(max-width:700px){#res #top{grid-template-columns:minmax(0,1fr);text-align:center}#ring{max-width:260px;margin:auto}#leg{text-align:left}#sw{justify-content:center}#rs{margin-inline:auto}}
+#ring text{font:200 58px var(--f);letter-spacing:-.04em}#ring text+text{font:400 13px var(--f);letter-spacing:0}
+#leg li{font-weight:400;padding:11px 0;border-top:1px solid #2c2c2e}#leg i{width:8px;height:8px;border-radius:50%}#sw button{border-radius:99px;font-size:15px}
+.big{font-size:clamp(32px,4.4vw,52px);margin-bottom:28px}.more{border-top:1px solid #2c2c2e}
+.m,.d{margin-bottom:20px}.m div,.d{font-weight:400}.m i,.d i{height:3px;border-radius:0;background:#2c2c2e;overflow:visible;margin-top:8px}.d i{margin-top:0}
+#emo h4{font-size:19px;font-weight:400}#emo h4 span{font-size:15px;font-weight:400}.strip,#mf{gap:4px}.face{border-radius:6px;border-bottom:0;box-shadow:inset 0 -3px var(--c)}
+#con p{border-radius:16px;padding:18px 20px}#duo img,#duo video,#card{box-shadow:none;border-radius:10px}#duo{gap:14px}
+#res .cols h3,#res section>h3{font-size:22px}
+</style>
+<style>
+/* мотивы ДС2: скан точками, рамки захвата, лайк, штрихкод, профиль */
+#grd b{--k:var(--c,#fff);--l:22px;--g:linear-gradient(var(--k),var(--k));background:var(--g) 0 0/var(--l) 1px no-repeat,var(--g) 0 0/1px var(--l) no-repeat,var(--g) 100% 0/var(--l) 1px no-repeat,var(--g) 100% 0/1px var(--l) no-repeat,var(--g) 0 100%/var(--l) 1px no-repeat,var(--g) 0 100%/1px var(--l) no-repeat,var(--g) 100% 100%/var(--l) 1px no-repeat,var(--g) 100% 100%/1px var(--l) no-repeat}
+#duel button{position:relative;border-radius:2px}#duo img,#duo video,#card,.face,#grid button,#grid button[aria-pressed=true]::after{border-radius:2px}#con p{border-radius:2px}
+@media(max-width:600px) and (orientation:portrait){#duel{margin:0 -16px;gap:6px}#duel img{object-fit:cover}}
+.by .ph{order:1;flex-basis:100%}.by .ph a{color:var(--ink);white-space:nowrap}.ph i{font-style:normal}.by .ph a:hover{opacity:.7}
+.by .me{margin-left:-12px;color:var(--ink)}.by .me:hover{opacity:.7}.me span,.ph i{color:var(--dim)}
+#lg{position:absolute;top:max(8px,env(safe-area-inset-top));right:10px;z-index:5;display:flex}#lg button{background:none;min-height:44px;padding:8px 9px;font-size:14px;color:#ffffffa6;text-shadow:0 0 10px #000,0 0 3px #000}#lg button[aria-pressed=true]{color:#fff;font-weight:500}#lg button:hover{color:#fff}
+@media(max-width:620px){#duo figure{flex:1 1 100%;max-width:none}#duo .tall img{aspect-ratio:4/5;object-fit:cover;object-position:50% var(--y)}}
+#lab{font-variant-numeric:tabular-nums}
+#grd{display:flex;align-items:center;gap:14px;margin-top:22px;text-align:left}#grd b{--k:var(--ink);--l:12px;width:58px;height:58px;display:grid;place-items:center;font:200 36px/1 var(--f)}
+#prof{display:block;width:100%;max-width:640px;margin:36px auto 0}#prof line{stroke-width:1.6;stroke-linecap:round}#prof text{font:400 16px var(--f);font-variant-numeric:tabular-nums}@media(max-width:560px){#prof text{font-size:17.5px}}
+@media(max-width:700px){#grd{justify-content:center}}
+</style>
+<footer class="dim" id="foot" style="padding:8px max(5vw,16px) 28px;font-size:14px;max-width:1080px;margin:auto"><p class="by" style="margin:0 0 6px">Made by <a class="me" href="https://x.com/xcamiel_" target="_blank" rel="noopener" aria-label="xcamiel_ on X">@xcamiel_ <span>on X</span></a><span class="ph">Freecam photos by <a href="https://x.com/lonesomecryptid" target="_blank" rel="noopener">@lonesomecryptid</a> and <a href="https://x.com/ChiralGhoul" target="_blank" rel="noopener">@ChiralGhoul <i>on X</i></a></span></p>Unofficial fan project, not affiliated with or endorsed by Kojima Productions. Death Stranding, its characters and all related materials belong to their respective owners</footer>
+
+<script>{
+const $=id=>document.getElementById(id);
+const V={ds1:['DS1 Higgs','var(--gold)','DS1 Higgs'],beach:['Beach Higgs','var(--sea)','Beach Higgs'],mecha:['Mecha Higgs','var(--red)','Mecha Higgs']};
+// Язык: английский по умолчанию, выбор помнит браузер. T(английский, русский)
+let lang='en';try{if(localStorage.getItem('higgs-lang')==='ru')lang='ru'}catch{}
+const T=(en,ru)=>lang==='ru'?ru:en;
+const TAG={'загадочность':'mystery','драматичность':'drama','властность':'dominance','хладнокровие':'composure','безумие':'madness','дерзость':'audacity','улыбка':'smiles','обаяние':'charm','уязвимость':'vulnerability','печаль':'sadness','злость':'anger','боль':'pain','страх':'fear','слезы или подтеки':'tears or streaks','формулы на лбу':'formulas on the forehead','грим':'face paint','маска':'mask','тень на лице':'shadowed face','длинные волосы':'long hair','короткие волосы':'short hair','открытая кожа':'bare skin','броня':'armor','кровь или грязь':'blood or dirt','капюшон':'hood','поврежденное тело':'damaged body','гитара':'guitar','капсула с ББ':'BB pod','оружие':'weapon','взгляд прямо на тебя':'looking right at you','взгляд в сторону':'looking away','взгляд сверху вниз':'looking down at you','взгляд исподлобья':'glaring from under his brow','темный фон':'dark background','светлый фон':'light background','холодный свет':'cold light','красный свет':'red light','теплый свет':'warm light','закрытая одежда':'covered up','щетина':'stubble','рядом кто-то':'someone close','почти в полный рост':'almost full body'};
+const tg=t=>lang==='ru'?t:TAG[t]||t,of=(a,b)=>T(`${a} of ${b}`,`${a} из ${b}`);
+const PAIRS=[['ds1','beach'],['beach','mecha'],['mecha','ds1']];
+// Новая строка = новый кадр. f: файл, v: версия, w: 1 если широкий, t: черты через запятую
+const PH=[
+{f:'mecha1',v:'mecha',w:0,a:0.773,t:'безумие,улыбка,насмешка,грим,слезы или подтеки,броня,поврежденное тело,взгляд в сторону,длинные волосы,холодный свет,темный фон'},
+{f:'ds1-1',v:'ds1',w:0,a:1.000,t:'хладнокровие,величие,загадочность,капюшон,открытая кожа,взгляд сверху вниз,щетина,тень на лице,формулы на лбу,закрытая одежда,светлый фон'},
+{f:'ds1-2',v:'ds1',w:0,a:1.000,t:'загадочность,хладнокровие,маска,капюшон,взгляд прямо на тебя,щетина,тень на лице,закрытая одежда,красный свет,темный фон'},
+{f:'beach1',v:'beach',w:0,a:1.000,t:'печаль,драматичность,усталость,открытая кожа,слезы или подтеки,взгляд прямо на тебя,щетина,формулы на лбу,длинные волосы,светлый фон'},
+{f:'beach2',v:'beach',w:0,a:1.000,t:'уязвимость,загадочность,драматичность,слезы или подтеки,открытая кожа,взгляд прямо на тебя,щетина,формулы на лбу,длинные волосы,красный свет,темный фон'},
+{f:'mecha2',v:'mecha',w:0,a:0.800,t:'хладнокровие,драматичность,обаяние,грим,броня,рядом кто-то,взгляд в сторону,длинные волосы,темный фон'},
+{f:'mecha3',v:'mecha',w:0,a:0.562,t:'драматичность,величие,загадочность,грим,броня,взгляд исподлобья,взгляд прямо на тебя,длинные волосы,холодный свет,темный фон'},
+{f:'mecha4',v:'mecha',w:0,a:1.000,t:'улыбка,дерзость,насмешка,грим,броня,взгляд прямо на тебя,длинные волосы,холодный свет,темный фон'},
+{f:'ds1-3',v:'ds1',w:0,a:0.613,t:'драматичность,величие,загадочность,слезы или подтеки,капюшон,взгляд прямо на тебя,щетина,тень на лице,формулы на лбу,закрытая одежда,светлый фон'},
+{f:'ds1-4',v:'ds1',w:0,a:0.591,t:'уязвимость,безумие,страх,кровь или грязь,капсула с ББ,слезы или подтеки,поврежденное тело,взгляд в сторону,щетина,короткие волосы,закрытая одежда,почти в полный рост,светлый фон'},
+{f:'ds1-5',v:'ds1',w:0,a:0.562,low:1,t:'загадочность,величие,драматичность,капюшон,капсула с ББ,щетина,тень на лице,закрытая одежда,почти в полный рост,светлый фон'},
+{f:'ds1-6',v:'ds1',w:1,a:1.777,t:'загадочность,драматичность,величие,слезы или подтеки,капюшон,оружие,открытая кожа,взгляд прямо на тебя,щетина,тень на лице,формулы на лбу,закрытая одежда,светлый фон'},
+{f:'ds1-7',v:'ds1',w:1,a:1.777,t:'драматичность,загадочность,величие,кровь или грязь,капюшон,оружие,слезы или подтеки,открытая кожа,взгляд прямо на тебя,щетина,формулы на лбу,закрытая одежда,светлый фон'},
+{f:'ds1-8',v:'ds1',w:1,a:1.777,t:'улыбка,величие,драматичность,капюшон,капсула с ББ,открытая кожа,взгляд сверху вниз,щетина,тень на лице,формулы на лбу,закрытая одежда,светлый фон'},
+{f:'ds1-9',v:'ds1',w:1,a:1.777,t:'улыбка,дерзость,насмешка,капюшон,капсула с ББ,открытая кожа,слезы или подтеки,взгляд сверху вниз,щетина,формулы на лбу,закрытая одежда,светлый фон'},
+{f:'ds1-10',v:'ds1',w:0,a:0.562,t:'загадочность,улыбка,капюшон,открытая кожа,взгляд в сторону,щетина,закрытая одежда,холодный свет,темный фон'},
+{f:'ds1-11',v:'ds1',w:0,a:1.001,t:'загадочность,хладнокровие,драматичность,капюшон,капсула с ББ,рядом кто-то,открытая кожа,щетина,тень на лице,закрытая одежда,почти в полный рост,светлый фон'},
+{f:'beach3',v:'beach',w:0,a:0.583,t:'хладнокровие,загадочность,печаль,открытая кожа,кровь или грязь,взгляд в сторону,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'beach4',v:'beach',w:1,a:1.777,t:'печаль,драматичность,боль,открытая кожа,кровь или грязь,гитара,взгляд в сторону,щетина,формулы на лбу,длинные волосы,теплый свет'},
+{f:'beach5',v:'beach',w:1,a:2.119,t:'уязвимость,драматичность,страх,слезы или подтеки,кровь или грязь,открытая кожа,взгляд в сторону,щетина,формулы на лбу,длинные волосы,красный свет,темный фон'},
+{f:'mecha6',v:'mecha',w:1,a:2.044,t:'загадочность,улыбка,драматичность,маска,рядом кто-то,закрытая одежда,длинные волосы,светлый фон'},
+{f:'mecha8',v:'mecha',w:1,a:1.801,t:'уязвимость,хладнокровие,дерзость,грим,слезы или подтеки,броня,поврежденное тело,взгляд в сторону,длинные волосы,почти в полный рост,холодный свет,темный фон'},
+{f:'mecha9',v:'mecha',w:1,a:2.119,t:'хладнокровие,загадочность,величие,грим,слезы или подтеки,броня,взгляд сверху вниз,длинные волосы,холодный свет,темный фон'},
+{f:'mecha11',v:'mecha',w:0,a:0.418,t:'безумие,улыбка,насмешка,грим,слезы или подтеки,броня,взгляд прямо на тебя,длинные волосы,темный фон'},
+{f:'mecha12',v:'mecha',w:0,a:0.686,t:'безумие,улыбка,дерзость,грим,слезы или подтеки,броня,гитара,взгляд прямо на тебя,взгляд исподлобья,длинные волосы,почти в полный рост,холодный свет,темный фон'},
+{f:'mecha13',v:'mecha',w:1,a:1.192,t:'загадочность,насмешка,обаяние,грим,слезы или подтеки,броня,гитара,рядом кто-то,взгляд в сторону,длинные волосы,тень на лице,темный фон'},
+{f:'mecha14',v:'mecha',w:0,a:0.455,t:'дерзость,драматичность,величие,грим,слезы или подтеки,броня,взгляд прямо на тебя,взгляд исподлобья,длинные волосы,красный свет,темный фон'},
+{f:'mecha15',v:'mecha',w:1,a:2.389,t:'хладнокровие,драматичность,величие,грим,слезы или подтеки,броня,взгляд прямо на тебя,взгляд исподлобья,длинные волосы,красный свет,темный фон'},
+{f:'mecha16',v:'mecha',w:0,a:0.495,t:'обаяние,улыбка,насмешка,грим,слезы или подтеки,броня,взгляд прямо на тебя,длинные волосы,красный свет,темный фон'},
+{f:'mecha18',v:'mecha',w:1,a:2.389,t:'дерзость,безумие,уязвимость,грим,слезы или подтеки,броня,взгляд прямо на тебя,длинные волосы,темный фон'},
+{f:'mecha19',v:'mecha',w:1,a:2.389,t:'драматичность,величие,безумие,грим,слезы или подтеки,броня,рядом кто-то,взгляд в сторону,длинные волосы,красный свет,темный фон'},
+{f:'mecha22',v:'mecha',w:1,a:2.389,t:'печаль,хладнокровие,загадочность,грим,слезы или подтеки,броня,рядом кто-то,взгляд в сторону,длинные волосы,темный фон'},
+{f:'mecha23',v:'mecha',w:1,a:2.389,t:'обаяние,улыбка,загадочность,грим,слезы или подтеки,броня,взгляд в сторону,длинные волосы,темный фон'},
+{f:'beach6',v:'beach',w:0,a:0.500,t:'дерзость,загадочность,безумие,открытая кожа,кровь или грязь,гитара,взгляд прямо на тебя,щетина,формулы на лбу,длинные волосы,почти в полный рост,темный фон'},
+{f:'beach7',v:'beach',w:1,a:2.389,t:'печаль,уязвимость,боль,открытая кожа,слезы или подтеки,взгляд в сторону,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'beach8',v:'beach',w:0,a:0.500,t:'улыбка,загадочность,открытая кожа,взгляд прямо на тебя,взгляд исподлобья,щетина,формулы на лбу,длинные волосы,красный свет,светлый фон'},
+{f:'beach9',v:'beach',w:1,a:2.389,t:'хладнокровие,величие,безумие,открытая кожа,кровь или грязь,гитара,взгляд в сторону,щетина,формулы на лбу,длинные волосы,почти в полный рост,темный фон'},
+{f:'beach10',v:'beach',w:0,a:0.500,t:'хладнокровие,загадочность,открытая кожа,взгляд в сторону,взгляд исподлобья,щетина,формулы на лбу,длинные волосы,красный свет,темный фон'},
+{f:'beach11',v:'beach',w:0,a:0.500,t:'уязвимость,дерзость,безумие,открытая кожа,кровь или грязь,взгляд прямо на тебя,щетина,формулы на лбу,длинные волосы,тень на лице,красный свет,темный фон'},
+{f:'ds1-12',v:'ds1',w:1,a:1.777,t:'обаяние,улыбка,загадочность,капюшон,открытая кожа,взгляд в сторону,щетина,закрытая одежда,почти в полный рост,холодный свет,темный фон'},
+{f:'ds1-13',v:'ds1',w:1,a:1.777,t:'обаяние,улыбка,загадочность,капюшон,открытая кожа,взгляд прямо на тебя,щетина,закрытая одежда,холодный свет,светлый фон'},
+{f:'ds1-14',v:'ds1',w:0,a:0.500,t:'дерзость,величие,загадочность,капюшон,слезы или подтеки,капсула с ББ,взгляд сверху вниз,щетина,закрытая одежда,формулы на лбу,светлый фон'},
+{f:'ds1-15',v:'ds1',w:0,a:0.500,t:'безумие,улыбка,насмешка,капюшон,взгляд прямо на тебя,щетина,закрытая одежда,тень на лице,темный фон'},
+{f:'beach12',v:'beach',w:0,a:0.562,t:'загадочность,хладнокровие,открытая кожа,кровь или грязь,гитара,взгляд в сторону,щетина,формулы на лбу,длинные волосы,тень на лице,почти в полный рост,темный фон'},
+{f:'beach13',v:'beach',w:1,a:2.389,t:'величие,драматичность,хладнокровие,открытая кожа,кровь или грязь,гитара,взгляд сверху вниз,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'beach14',v:'beach',w:0,a:0.562,t:'хладнокровие,величие,открытая кожа,кровь или грязь,гитара,взгляд сверху вниз,щетина,формулы на лбу,длинные волосы,почти в полный рост,красный свет,темный фон'},
+{f:'mecha26',v:'mecha',w:1,a:2.389,t:'хладнокровие,величие,грим,слезы или подтеки,броня,гитара,взгляд сверху вниз,длинные волосы,темный фон'},
+{f:'mecha27',v:'mecha',w:0,a:0.448,t:'уязвимость,грим,слезы или подтеки,броня,взгляд прямо на тебя,длинные волосы,почти в полный рост,темный фон'},
+{f:'mecha30',v:'mecha',w:0,a:0.500,t:'уязвимость,драматичность,страх,грим,слезы или подтеки,броня,поврежденное тело,оружие,взгляд прямо на тебя,длинные волосы,почти в полный рост,красный свет,темный фон'},
+{f:'ds1-16',v:'ds1',w:0,a:0.714,t:'обаяние,улыбка,насмешка,капюшон,взгляд в сторону,щетина,закрытая одежда,формулы на лбу,светлый фон'},
+{f:'ds1-17',v:'ds1',w:0,a:0.500,t:'обаяние,загадочность,дерзость,капсула с ББ,рядом кто-то,взгляд в сторону,щетина,формулы на лбу,закрытая одежда,короткие волосы,светлый фон'},
+{f:'ds1-18',v:'ds1',w:0,a:0.500,t:'дерзость,загадочность,драматичность,слезы или подтеки,взгляд в сторону,щетина,формулы на лбу,закрытая одежда,короткие волосы,светлый фон'},
+{f:'mecha31',v:'mecha',w:0,a:0.562,t:'хладнокровие,загадочность,грим,слезы или подтеки,взгляд в сторону,закрытая одежда,длинные волосы,светлый фон'},
+{f:'ds1-19',v:'ds1',w:1,a:2.311,t:'хладнокровие,дерзость,взгляд прямо на тебя,щетина,формулы на лбу,закрытая одежда,короткие волосы,светлый фон'},
+{f:'beach15',v:'beach',w:1,a:2.386,low:1,t:'печаль,уязвимость,открытая кожа,слезы или подтеки,взгляд прямо на тебя,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'mecha33',v:'mecha',w:0,a:0.750,low:1,t:'печаль,хладнокровие,грим,слезы или подтеки,броня,взгляд в сторону,длинные волосы,холодный свет,темный фон'},
+{f:'ds1-21',v:'ds1',w:0,a:0.666,low:1,t:'загадочность,дерзость,хладнокровие,капюшон,капсула с ББ,взгляд в сторону,щетина,формулы на лбу,закрытая одежда,светлый фон'},
+{f:'mecha34',v:'mecha',w:0,a:0.563,low:1,t:'безумие,улыбка,дерзость,грим,слезы или подтеки,броня,гитара,взгляд прямо на тебя,длинные волосы,почти в полный рост,холодный свет,темный фон'},
+{f:'beach17',v:'beach',w:1,a:2.000,low:1,t:'печаль,хладнокровие,открытая кожа,взгляд в сторону,щетина,формулы на лбу,длинные волосы,светлый фон'},
+{f:'ds1-22',v:'ds1',w:1,a:1.775,low:1,t:'уязвимость,драматичность,безумие,кровь или грязь,капсула с ББ,рядом кто-то,взгляд в сторону,щетина,закрытая одежда,короткие волосы,светлый фон'},
+{f:'beach18',v:'beach',w:0,a:0.666,low:1,t:'печаль,хладнокровие,открытая кожа,взгляд в сторону,щетина,формулы на лбу,длинные волосы,холодный свет,темный фон'},
+{f:'beach19',v:'beach',w:0,a:0.500,low:1,t:'драматичность,загадочность,открытая кожа,кровь или грязь,гитара,щетина,формулы на лбу,длинные волосы,тень на лице,темный фон'},
+{f:'ds1-23',v:'ds1',w:0,a:0.562,low:1,t:'дерзость,улыбка,загадочность,капюшон,капсула с ББ,взгляд прямо на тебя,щетина,формулы на лбу,закрытая одежда,светлый фон'},
+{f:'mecha35',v:'mecha',w:1,a:2.386,low:1,t:'загадочность,безумие,маска,броня,гитара,рядом кто-то,взгляд прямо на тебя,длинные волосы,почти в полный рост,темный фон'},
+{f:'mecha38',v:'mecha',w:1,a:2.386,low:1,t:'дерзость,безумие,улыбка,грим,слезы или подтеки,броня,гитара,взгляд прямо на тебя,длинные волосы,темный фон'},
+{f:'ds1-24',v:'ds1',w:0,a:0.563,low:1,t:'обаяние,загадочность,дерзость,капсула с ББ,взгляд в сторону,щетина,формулы на лбу,закрытая одежда,короткие волосы,почти в полный рост,светлый фон'},
+{f:'ds1-25',v:'ds1',w:1,a:1.775,low:1,t:'загадочность,драматичность,слезы или подтеки,капюшон,взгляд в сторону,щетина,формулы на лбу,закрытая одежда,светлый фон'},
+{f:'mecha40',v:'mecha',w:1,a:2.000,low:1,t:'обаяние,улыбка,драматичность,грим,слезы или подтеки,броня,взгляд прямо на тебя,взгляд исподлобья,длинные волосы,холодный свет,темный фон'},
+{f:'beach20',v:'beach',w:0,a:0.500,low:1,t:'печаль,загадочность,открытая кожа,взгляд в сторону,щетина,формулы на лбу,длинные волосы,почти в полный рост,холодный свет,темный фон'},
+{f:'beach21',v:'beach',w:0,a:0.563,low:1,t:'безумие,дерзость,открытая кожа,кровь или грязь,гитара,рядом кто-то,взгляд в сторону,щетина,формулы на лбу,длинные волосы,теплый свет,темный фон'},
+{f:'beach24',v:'beach',w:1,a:2.143,low:1,t:'хладнокровие,величие,безумие,гитара,открытая кожа,взгляд в сторону,почти в полный рост,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'beach25',v:'beach',w:1,a:2.143,t:'драматичность,безумие,улыбка,кровь или грязь,открытая кожа,взгляд прямо на тебя,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'beach26',v:'beach',w:1,a:2.143,t:'безумие,гитара,кровь или грязь,открытая кожа,взгляд в сторону,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'beach27',v:'beach',w:1,a:2.143,t:'хладнокровие,обаяние,безумие,гитара,кровь или грязь,открытая кожа,взгляд прямо на тебя,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'beach29',v:'beach',w:1,a:2.143,t:'безумие,улыбка,насмешка,кровь или грязь,открытая кожа,взгляд прямо на тебя,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'beach30',v:'beach',w:1,a:2.143,t:'дерзость,безумие,гитара,кровь или грязь,открытая кожа,взгляд прямо на тебя,щетина,формулы на лбу,длинные волосы,темный фон'},
+{f:'ds1-26',v:'ds1',w:1,a:2.143,t:'безумие,улыбка,слезы или подтеки,капюшон,открытая кожа,взгляд прямо на тебя,формулы на лбу,светлый фон,щетина,закрытая одежда'},
+{f:'ds1-27',v:'ds1',w:1,a:2.143,t:'уязвимость,загадочность,боль,кровь или грязь,поврежденное тело,взгляд в сторону,короткие волосы,темный фон,щетина,закрытая одежда'},
+{f:'ds1-28',v:'ds1',w:1,a:2.143,t:'безумие,улыбка,слезы или подтеки,капюшон,взгляд прямо на тебя,тень на лице,светлый фон,щетина,закрытая одежда'},
+{f:'ds1-29',v:'ds1',w:1,a:2.143,t:'дерзость,безумие,слезы или подтеки,взгляд в сторону,формулы на лбу,короткие волосы,светлый фон,щетина,закрытая одежда'},
+{f:'ds1-30',v:'ds1',w:1,a:2.143,t:'безумие,улыбка,насмешка,рядом кто-то,капюшон,открытая кожа,взгляд прямо на тебя,светлый фон,щетина,закрытая одежда'}
+];
+const VI=[
+{f:'v_ds1-1',v:'ds1',t:'драматичность,величие,маска,капюшон,закрытая одежда'},
+{f:'v_ds1-2',v:'ds1',t:'дерзость,загадочность,драматичность,маска,капюшон,закрытая одежда'},
+{f:'v_ds1-3',v:'ds1',t:'загадочность,драматичность,маска,капюшон,закрытая одежда'},
+{f:'v_ds1-5',v:'ds1',t:'загадочность,улыбка,драматичность,капюшон,тень на лице,закрытая одежда'},
+{f:'v_ds1-6',v:'ds1',t:'величие,драматичность,маска,капюшон,закрытая одежда'},
+{f:'v_ds1-8',v:'ds1',t:'загадочность,драматичность,безумие,маска,капюшон,закрытая одежда'},
+{f:'v_ds1-9',v:'ds1',low:1,t:'дерзость,рядом кто-то,закрытая одежда,короткие волосы'},
+{f:'v_ds1-10',v:'ds1',t:'дерзость,безумие,рядом кто-то,закрытая одежда,короткие волосы'},
+{f:'v_ds1-13',v:'ds1',t:'загадочность,обаяние,безумие,рядом кто-то,капюшон,закрытая одежда'},
+{f:'v_ds1-14',v:'ds1',t:'хладнокровие,безумие,оружие,рядом кто-то,капюшон,закрытая одежда'},
+{f:'v_ds1-15',v:'ds1',t:'хладнокровие,дерзость,безумие,рядом кто-то,капюшон,закрытая одежда'},
+{f:'v_mecha-1',v:'mecha',t:'драматичность,маска,длинные волосы,закрытая одежда'},
+{f:'v_mecha-2',v:'mecha',t:'дерзость,обаяние,улыбка,маска,рядом кто-то,длинные волосы,закрытая одежда'},
+{f:'v_mecha-3',v:'mecha',t:'величие,обаяние,загадочность,маска,длинные волосы,закрытая одежда'},
+{f:'v_mecha-4',v:'mecha',t:'величие,драматичность,загадочность,маска,длинные волосы,закрытая одежда'},
+{f:'v_mecha-5',v:'mecha',t:'дерзость,загадочность,маска,рядом кто-то,броня,длинные волосы'},
+{f:'v_mecha-6',v:'mecha',t:'обаяние,маска,гитара,броня,длинные волосы'},
+{f:'v_mecha-7',v:'mecha',t:'загадочность,хладнокровие,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-8',v:'mecha',t:'дерзость,обаяние,гитара,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-9',v:'mecha',t:'уязвимость,драматичность,поврежденное тело,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-10',v:'mecha',t:'загадочность,обаяние,рядом кто-то,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-11',v:'mecha',t:'драматичность,рядом кто-то,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-12',v:'mecha',t:'безумие,улыбка,гитара,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-13',v:'mecha',t:'безумие,улыбка,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-14',v:'mecha',t:'обаяние,загадочность,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-15',v:'mecha',t:'обаяние,хладнокровие,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-16',v:'mecha',t:'безумие,уязвимость,улыбка,поврежденное тело,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_beach-1',v:'beach',t:'уязвимость,загадочность,боль,открытая кожа,слезы или подтеки,длинные волосы'},
+{f:'v_beach-3',v:'beach',t:'величие,хладнокровие,гитара,открытая кожа,длинные волосы'},
+{f:'v_beach-7',v:'beach',t:'драматичность,величие,насмешка,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-8',v:'beach',t:'драматичность,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-9',v:'beach',t:'величие,обаяние,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-10',v:'beach',t:'безумие,улыбка,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-11',v:'beach',t:'обаяние,дерзость,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-15',v:'beach',t:'драматичность,безумие,обаяние,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-16',v:'beach',t:'драматичность,загадочность,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-18',v:'beach',t:'обаяние,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-21',v:'beach',t:'безумие,уязвимость,улыбка,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-22',v:'beach',t:'дерзость,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_ds1-17',v:'ds1',t:'загадочность,хладнокровие,маска,капюшон,закрытая одежда'},
+{f:'v_ds1-18',v:'ds1',t:'дерзость,маска,капюшон,закрытая одежда'},
+{f:'v_ds1-19',v:'ds1',t:'загадочность,маска,капюшон,закрытая одежда'},
+{f:'v_ds1-20',v:'ds1',t:'дерзость,безумие,закрытая одежда,короткие волосы'},
+{f:'v_ds1-21',v:'ds1',t:'улыбка,обаяние,дерзость,закрытая одежда,короткие волосы'},
+{f:'v_ds1-22',v:'ds1',t:'обаяние,драматичность,капюшон,закрытая одежда'},
+{f:'v_ds1-23',v:'ds1',t:'безумие,улыбка,насмешка,рядом кто-то,капюшон,закрытая одежда'},
+{f:'v_ds1-24',v:'ds1',t:'хладнокровие,рядом кто-то,капюшон,закрытая одежда'},
+{f:'v_ds1-25',v:'ds1',t:'величие,драматичность,капюшон,закрытая одежда'},
+{f:'v_ds1-26',v:'ds1',t:'дерзость,обаяние,улыбка,капюшон,закрытая одежда'},
+{f:'v_ds1-27',v:'ds1',t:'уязвимость,печаль,слезы или подтеки,капюшон,закрытая одежда'},
+{f:'v_ds1-28',v:'ds1',t:'улыбка,безумие,слезы или подтеки,капюшон,закрытая одежда'},
+{f:'v_ds1-29',v:'ds1',t:'безумие,оружие,кровь или грязь,капюшон,закрытая одежда'},
+{f:'v_ds1-30',v:'ds1',t:'уязвимость,печаль,кровь или грязь,закрытая одежда,короткие волосы'},
+{f:'v_mecha-17',v:'mecha',t:'загадочность,хладнокровие,маска,длинные волосы,закрытая одежда'},
+{f:'v_mecha-18',v:'mecha',t:'дерзость,улыбка,маска,длинные волосы,закрытая одежда'},
+{f:'v_mecha-19',v:'mecha',t:'безумие,улыбка,маска,длинные волосы,закрытая одежда'},
+{f:'v_mecha-20',v:'mecha',t:'величие,драматичность,маска,длинные волосы,закрытая одежда'},
+{f:'v_mecha-21',v:'mecha',t:'обаяние,загадочность,маска,броня,длинные волосы'},
+{f:'v_mecha-22',v:'mecha',t:'улыбка,дерзость,насмешка,гитара,рядом кто-то,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-23',v:'mecha',t:'безумие,улыбка,рядом кто-то,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-24',v:'mecha',t:'обаяние,гитара,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-25',v:'mecha',t:'улыбка,дерзость,безумие,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-26',v:'mecha',t:'хладнокровие,безумие,драматичность,рядом кто-то,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-27',v:'mecha',t:'печаль,хладнокровие,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-28',v:'mecha',t:'улыбка,безумие,насмешка,поврежденное тело,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-29',v:'mecha',t:'улыбка,обаяние,насмешка,рядом кто-то,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_mecha-30',v:'mecha',t:'загадочность,драматичность,уязвимость,броня,грим,слезы или подтеки,длинные волосы'},
+{f:'v_beach-2',v:'beach',t:'загадочность,печаль,уязвимость,открытая кожа,длинные волосы'},
+{f:'v_beach-4',v:'beach',low:1,t:'хладнокровие,величие,гитара,открытая кожа,длинные волосы'},
+{f:'v_beach-5',v:'beach',low:1,t:'дерзость,обаяние,гитара,открытая кожа,длинные волосы'},
+{f:'v_beach-13',v:'beach',t:'драматичность,обаяние,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-14',v:'beach',t:'обаяние,величие,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-17',v:'beach',t:'драматичность,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-20',v:'beach',t:'драматичность,печаль,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-24',v:'beach',t:'драматичность,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-25',v:'beach',t:'величие,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-26',v:'beach',t:'драматичность,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-27',v:'beach',t:'величие,хладнокровие,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-28',v:'beach',t:'дерзость,гитара,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-29',v:'beach',t:'загадочность,уязвимость,открытая кожа,кровь или грязь,длинные волосы'},
+{f:'v_beach-32',v:'beach',t:'дерзость,гитара,открытая кожа,кровь или грязь,длинные волосы'}
+];
+[...PH,...VI].forEach(p=>p.t=[...new Set(p.t.replace('величие','властность').replace('насмешка','дерзость').split(','))].filter(x=>x!=='усталость').join());
+const has=(p,t)=>p.t.includes(t);
+const P=[...PH.map(p=>({...p,k:'p',t:p.t.split(',')})),...VI.map(p=>({...p,k:'v',w:1,a:16/9,t:p.t.split(',')}))];
+const by=Object.fromEntries(P.map(p=>[p.f,p]));
+const MOOD=/^(драматичность|властность|загадочность|обаяние|безумие|уязвимость|дерзость|хладнокровие|улыбка|печаль|злость|боль|страх)$/;
+const JUNK=/(фон|свет)$|^(щетина|закрытая одежда|спрятанные волосы|почти|рядом|закрытые)/;
+const src=p=>p.k==='v'?`vid/${p.f.slice(2)}.mp4`:`img/${p.f}.jpg`,pc=(a,b)=>b?Math.round(a/b*100):0,cap=x=>x[0].toUpperCase()+x.slice(1);
+const media=p=>p.k==='v'?`<video src="${src(p)}" autoplay muted loop playsinline preload="auto" aria-label="${V[p.v][0]}, ${T('video','видео')}"></video>`:`<img src="${src(p)}" alt="${V[p.v][0]}: ${p.t.map(tg).join(', ')}">`;
+const mix=o=>{for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return o};
+// Соперник подбирается похожий: то же настроение, тот же план, тот же свет
+const like=(a,b)=>a.t.reduce((n,t)=>n+(b.t.includes(t)?(MOOD.test(t)?3:/^почти/.test(t)?2:/(свет|фон)$/.test(t)?1:0):0),0)+(has(a,'почти в полный рост')===has(b,'почти в полный рост')?2:0);
+function duels(k,plan){
+ const pool={};for(const v in V)for(const w of [0,1])pool[v+w]=mix(P.filter(p=>p.k===k&&p.v===v&&p.w===w));
+ return mix(plan).map(([a,b,w])=>{
+  const A=pool[a+w].pop(),q=pool[b+w];let j=0;q.forEach((p,i)=>{if(like(A,p)>like(A,q[j]))j=i});
+  return mix([A.f,q.splice(j,1)[0].f]);
+ });
+}
+const rep=(x,w,n)=>x.flatMap(p=>Array(n).fill([...p,w]));
+// q: быстрый прогон, половина дуэлей. Фото и видео идут блоками по 10
+function fresh(mode,q){
+ const n=q?3:6,list=x=>{x=x.map(d=>({d}));const c=mix(x.slice(0,Math.floor(x.length/2))).slice(0,q?2:4).map(o=>({d:[o.d[1],o.d[0]],of:o}));return[...x,...c]};
+ const A=mode==='v'?[]:list(duels('p',mix([...rep(PAIRS,1,n),...rep(PAIRS,0,n)]))),B=mode==='p'?[]:list(duels('v',rep(PAIRS,1,n*2))),z=[];
+ while(A.length||B.length)z.push(...A.splice(0,10),...B.splice(0,10));
+ return{t:3,id:Date.now(),mode,q,b:z.length,d:z.map(o=>o.d),r:z.map(o=>o.of?z.indexOf(o.of):-1),w:[],i:0,sd:{}};
+}
+// Финал на вылет: фото с фото, видео с видео. В статистику не идет
+const won=(a,b)=>s.d.slice(a,b).map((d,i)=>d[s.w[a+i]]);
+const plan=x=>{const p=[];(x.mode==='a'?['p','v']:[x.mode]).forEach(k=>{for(let n=x.mode==='a'?2:4;n>=1;n/=2)p.push([k,n])});return p};
+const total=x=>x.b+plan(x).reduce((a,p)=>a+p[1],0);
+function stage(i){let o=s.b;for(const [k,n] of plan(s)){if(i<o+n)return{k,n,o,at:i-o};o+=n}}
+const need=()=>s.mode==='a'?4:8;
+// Мыльные, темные и слишком мелкие фото остаются в дуэлях, но в финал и на карточку не идут
+const WEAK=new Set('beach15 beach17 beach18 beach19 beach20 beach21 beach24 beach25 beach26 beach27 beach29 beach30 beach4 ds1-11 ds1-12 ds1-17 ds1-18 ds1-19 ds1-2 ds1-21 ds1-22 ds1-23 ds1-24 ds1-25 ds1-26 ds1-28 ds1-29 ds1-30 ds1-4 ds1-5 ds1-8 ds1-9 mecha1 mecha3 mecha33 mecha34 mecha35 mecha38 mecha4 mecha40 mecha6'.split(' '));
+const winners=k=>{const l=[...new Set(won(0,s.b).filter((f,i)=>s.r[i]<0&&by[f].k===k))],g=l.filter(f=>!WEAK.has(f));return g.length<need()?[...g,...l.filter(f=>WEAK.has(f))].slice(0,need()):g};
+function finals(){
+ const t=stage(s.i);if(!t)return;let l;
+ if(t.n===need()/2){if(!s.sd[t.k]){s.pk=t.k;return}l=mix([...s.sd[t.k]]).sort((a,b)=>by[a].a-by[b].a)}
+ else l=won(t.o-t.n*2,t.o);
+ for(let i=0;i<l.length;i+=2){s.r[s.d.length]=-2;s.d.push([l[i],l[i+1]])}
+}
+function undo(){
+ if(s.pk){s.pk=null;s.i--}
+ else{const t=s.i>=s.b&&stage(s.i);if(t&&t.at===0&&t.n===need()/2){s.pk=t.k;delete s.sd[t.k];s.d.length=t.o;s.r.length=t.o;return}s.i--}
+ const t=s.i<s.b?null:stage(s.i),n=t?t.o+t.n:s.b;s.d.length=n;s.r.length=n;
+ if(!t)s.sd={};else if(t.k==='p')delete s.sd.v;
+}
+let s={d:[],r:[],w:[],i:-1},all=false;
+const KEY='higgs-log-1';
+// Из старых прохождений выпадают только дуэли с убранными кадрами
+const clean=x=>{const r=x.r||[];if(x.d.flat().every(f=>by[f]))return{...x,r:x.d.map((_,i)=>r[i]??-1)};const k=x.d.map((d,i)=>i).filter(i=>x.d[i].every(f=>by[f])&&(r[i]??-1)===-1);return{id:x.id,d:k.map(i=>x.d[i]),w:k.map(i=>x.w[i]),r:k.map(()=>-1)}};
+const log=()=>{try{const l=JSON.parse(localStorage.getItem(KEY));return Array.isArray(l)?l.filter(x=>Array.isArray(x.d)&&Array.isArray(x.w)).map(clean).filter(x=>x.d.length):[]}catch{return[]}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...log().filter(x=>x.id!==s.id),{id:s.id,mode:s.mode,q:s.q,b:s.b,d:s.d,r:s.r,w:s.w}].slice(-30)))}catch{}};
+const on=()=>s.i>=0&&!s.pk&&s.i<s.d.length;
+const keep=()=>{};
+const sc=x=>(x.y+1)/(x.n+2),byR=(a,b)=>b.y/b.n-a.y/a.n||b.n-a.n;
+const games=x=>x.d.map(([a,b],i)=>x.w[i]?{y:by[b],n:by[a],r:x.r[i]}:{y:by[a],n:by[b],r:x.r[i]});
+function stats(){
+ const L=all?[...log().filter(x=>x.id!==s.id),s]:[s];
+ const R=L.flatMap(x=>games(x).filter(g=>g.r===-1));let rn=0,ro=0;
+ L.forEach(x=>{const g=games(x);g.forEach(q=>{if(q.r>=0){rn++;if(g[q.r].y===q.y)ro++}})});
+ const wins=(l,v)=>({y:l.filter(r=>r.y.v===v).length,n:l.filter(r=>r.y.v===v||r.n.v===v).length});
+ const row=l=>Object.keys(V).map(k=>({k,name:V[k][0],c:V[k][1],...wins(l,k)})).filter(x=>x.n).sort(byR);
+ const tr=[...new Set(P.flatMap(p=>p.t))].map(t=>{
+  const y=R.filter(r=>has(r.y,t)&&!has(r.n,t)).length,l=R.filter(r=>!has(r.y,t)&&has(r.n,t)).length,o=[...new Set(P.filter(p=>has(p,t)).map(p=>p.v))];
+  return{name:t,only:o.length<2?V[o[0]][2]:'',y,n:y+l};
+ }).filter(x=>x.n).sort(byR);
+ const h2h=PAIRS.map(([a,b])=>{const l=R.filter(r=>[r.y.v,r.n.v].sort().join()===[a,b].sort().join()),x=l.filter(r=>r.y.v===a).length;return{a:V[a],b:V[b],x,y:l.length-x}});
+ const PW=(a,b)=>{const l=R.filter(r=>[r.y.v,r.n.v].includes(a)&&[r.y.v,r.n.v].includes(b));return(l.filter(r=>r.y.v===a).length+1)/(l.length+2)};
+ tr.forEach(t=>{let e=0,v=0;R.forEach(g=>{const a=has(g.y,t.name),b=has(g.n,t.name);if(a===b)return;const p=a?PW(g.y.v,g.n.v):PW(g.n.v,g.y.v);e+=p;v+=p*(1-p)});t.eff=(t.y-e)/t.n;t.z=v?(t.y-e)/Math.sqrt(v):0});
+ const con=[];
+ for(const v of row(R)){
+  const m=R.flatMap(r=>r.y.v===v.k?[[r.y,1]]:r.n.v===v.k?[[r.n,0]]:[]),base=v.y/v.n,l=[];
+  for(const t of new Set(m.flatMap(x=>x[0].t))){
+   if(JUNK.test(t))continue;const w=m.filter(x=>has(x[0],t));if(w.length<6||m.length-w.length<6)continue;
+   const y=w.filter(x=>x[1]).length;l.push({t,y,n:w.length,z:(y-w.length*base)/Math.sqrt(w.length*Math.max(base*(1-base),.05))});
+  }
+  l.sort((a,b)=>b.z-a.z);con.push({v,up:l[0]?.z>=2.9&&l[0].n>=6?l[0]:null,dn:l.at(-1)?.z<=-2.9?l.at(-1):null});
+ }
+ return{L,R,rn,ro,vs:row(R),ph:row(R.filter(r=>r.y.k==='p')),vi:row(R.filter(r=>r.y.k==='v')),h2h,con,tr:tr.filter(x=>!JUNK.test(x.name))};
+}
+const bars=(l,c)=>l.map(x=>`<div class="m"><div><span>${cap(tg(x.name))}</span><span>${pc(x.y,x.n)}% <span class="dim">${of(x.y,x.n)}</span></span></div>${x.only?`<small class="dim">${T('only on','есть только у')} ${x.only}</small>`:''}<i><b style="width:${pc(x.y,x.n)}%;background:${x.c||c}"></b></i></div>`).join('');
+// Лица крупно лежат одним листом faces.jpg, 10 в ряд
+const FACE=Object.fromEntries('beach1 beach10 beach11 beach12 beach13 beach14 beach15 beach17 beach18 beach19 beach2 beach21 beach25 beach26 beach27 beach28 beach29 beach3 beach30 beach4 beach5 beach6 beach7 beach8 beach9 ds1-1 ds1-10 ds1-11 ds1-12 ds1-13 ds1-14 ds1-15 ds1-16 ds1-17 ds1-18 ds1-19 ds1-2 ds1-20 ds1-21 ds1-22 ds1-23 ds1-24 ds1-25 ds1-26 ds1-27 ds1-28 ds1-29 ds1-3 ds1-30 ds1-4 ds1-6 ds1-7 ds1-8 ds1-9 mecha1 mecha10 mecha11 mecha12 mecha13 mecha14 mecha15 mecha16 mecha18 mecha19 mecha2 mecha22 mecha23 mecha26 mecha27 mecha3 mecha30 mecha31 mecha32 mecha33 mecha34 mecha35 mecha38 mecha4 mecha40 mecha5 mecha6 mecha7 mecha8 mecha9 v_beach-11 v_beach-14 v_beach-15 v_beach-21 v_beach-32 v_beach-7 v_beach-8 v_beach-9 v_ds1-16 v_ds1-17 v_ds1-19 v_ds1-2 v_ds1-20 v_ds1-21 v_ds1-22 v_ds1-23 v_ds1-24 v_ds1-26 v_ds1-27 v_ds1-28 v_ds1-30 v_ds1-5 v_ds1-9 v_mecha-10 v_mecha-11 v_mecha-12 v_mecha-13 v_mecha-14 v_mecha-15 v_mecha-17 v_mecha-19 v_mecha-20 v_mecha-22 v_mecha-23 v_mecha-24 v_mecha-25 v_mecha-27 v_mecha-28 v_mecha-30 v_mecha-9'.split(' ').map((f,i)=>[f,i])),FR=13;
+// мутные и неудачные лица в подборки эмоций не берем
+'ds1-8 v_beach-7 v_beach-9 v_beach-14 v_beach-21 v_beach-32 v_mecha-11 v_mecha-24 v_mecha-27'.split(' ').forEach(f=>delete FACE[f]);
+const face=p=>{const i=FACE[p.f],x=i%10,y=i/10|0;return`<div class="face" role="img" aria-label="${V[p.v][0]}" style="background-position:${x/9*100}% ${y/(FR-1)*100}%;--c:${V[p.v][1]}"></div>`};
+// 2 уверенно, 1 похоже, 0 пока случайность, -1 выбор скачет
+function sure(r){const z=(r.vs[0].y-r.vs[1].y)/Math.sqrt(r.R.length/2);if(r.rn>=4&&r.ro/r.rn<.6)return-1;return z>=2.4?2:z>=1.4?1:0}
+function head(r){
+ const w=r.vs.filter(x=>x.y===r.vs[0].y),c=sure(r),N=w.map(x=>x.name).join(T(' and ',' и ')),k=r.rn?T(` Repeats: ${of(r.ro,r.rn)} matched`,` Повторы: совпало ${of(r.ro,r.rn)}`):'';
+ return[c<=0?(c<0?T('You keep changing your mind','Выбор пока скачет'):T('Almost a tie','Пока почти поровну')):w[0].name,(c===2?T('A clear winner, this is no accident.','Уверенный победитель, это не случайность.'):c===1?T('Most likely him, but play once more to be sure.','Скорее всего он, но проверь еще одним прохождением.'):c===0?T(`${N} slightly ahead, but it could be chance.`,`Чуть впереди ${N}, но разница в пределах случайности.`):T(`${N} slightly ahead, but you answered the same duels differently, so it is too early to tell.`,`Чуть впереди ${N}, но на одинаковые дуэли ответы разные, верить рано.`))+k];
+}
+const grade=r=>({2:'S',1:'A',0:'B','-1':'C'})[sure(r)];
+function report(r){
+ $('grd').innerHTML=`<b>${grade(r)}</b><span class="dim sm">${T('How sure we are','Надежность результата')}<br>${{S:T('you can trust it','можно верить'),A:T('almost certain','почти наверняка'),B:T('too close to call','мало разницы'),C:T('answers disagree','ответы расходятся')}[grade(r)]}</span>`;
+ const A=['загадочность','драматичность','властность','хладнокровие','безумие','дерзость','улыбка','обаяние'],Q=A.map(t=>r.tr.find(q=>q.name===t)),cx=260,cy=220,N=120,c=r.vs[0].c;
+ const p=Q.map(q=>q?q.y/q.n:.5),top=p.indexOf(Math.max(...p)),xy=(a,k)=>[(cx+Math.sin(a)*k).toFixed(1),(cy-Math.cos(a)*k).toFixed(1)];
+ $('prof').innerHTML=Array.from({length:N},(_,j)=>{const u=j/N*8,i=u|0,f=(1-Math.cos((u-i)*Math.PI))/2,v=p[i]*(1-f)+p[(i+1)%8]*f,a=j/N*2*Math.PI,[x1,y1]=xy(a,62),[x2,y2]=xy(a,66+78*Math.min(1,Math.max(0,(v-.15)/.65)));return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${v>.5?c:'#7c7c80'};stroke-opacity:${(v>.5?Math.min(1,.7+(v-.5)*2):.3+v*.4).toFixed(2)}"/>`}).join('')+A.map((t,i)=>{const a=i*Math.PI/4,[x,y]=xy(a,170),m=i%4?i<4?'start':'end':'middle',d=i===0?-16:i===4?12:-4;return`<text x="${x}" y="${+y+d}" text-anchor="${m}" style="fill:${i===top&&p[i]>.5?'var(--ink)':'var(--dim)'}">${cap(tg(t))}<tspan x="${x}" dy="21" style="fill:var(--ink)">${Q[i]?pc(Q[i].y,Q[i].n)+'%':T('no data','нет данных')}</tspan></text>`}).join('');
+ $('prof').setAttribute('aria-label',A.map((t,i)=>`${tg(t)} ${Q[i]?pc(Q[i].y,Q[i].n)+'%':T('no data','нет данных')}`).join(', '));
+}
+function ring(r){
+ const C=2*Math.PI*104;let o=0;
+ $('ring').innerHTML=r.vs.map(x=>{const l=x.y/r.R.length*C,h=x.y?`<circle cx="110" cy="110" r="104" fill="none" stroke="${x.c}" stroke-width="5" stroke-dasharray="${Math.max(l-4,1)} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 110 110)"/>`:'';o+=l;return h}).join('')+`<text x="110" y="126">${pc(r.vs[0].y,r.R.length)}%</text><text x="110" y="150">${T('of picks','выборов')}</text>`;
+ $('ring').setAttribute('aria-label',r.vs.map(x=>`${x.name} ${pc(x.y,r.R.length)}%`).join(', '));
+ $('leg').innerHTML=r.vs.map(x=>`<li><i style="background:${x.c}"></i>${x.name}<span>${pc(x.y,r.R.length)}% <span class="dim" style="margin:0">${of(x.y,r.R.length)}</span></span></li>`).join('');
+}
+const UP={'драматичность':['You need intensity. A calm scene passes you by','Тебе нужен накал. Спокойная сцена без надрыва проходит мимо'],'властность':['You fall for power: he looks down as if he has already decided for everyone','Тебя берет сила: он смотрит сверху вниз так, будто все уже решил за всех'],'загадочность':['The less he shows, the stronger the pull. Full clarity bores you','Чем меньше он показывает, тем сильнее тянет. Полная ясность тебе скучна'],'обаяние':['You fall for the charm even when you know exactly who he is','Ты ведешься на обаяние, даже когда прекрасно видишь, кто перед тобой'],'безумие':['What gets you is the moment he loses it','Тебя цепляет момент, когда у него срывает тормоза'],'уязвимость':['The crack in the armor hits hardest: when he is hurt, lost or real','Сильнее всего действует трещина в броне: когда он ранен, растерян или настоящий'],'дерзость':['You love the nerve: he crosses the line and he knows it','Тебя заводит наглость, когда он переходит границу и знает об этом'],'хладнокровие':['You are drawn to control. He says nothing and it is still terrifying','Тебя притягивает контроль. Он молчит, а страшно все равно'],'улыбка':['It is the smile, especially the one you should not trust','Улыбка решает, особенно та, которой нельзя верить'],'печаль':['You like him better sad than victorious','Печальный он тебе ближе, чем победивший'],'злость':['You like him truly angry and not hiding it','Тебе нравится, когда он по-настоящему зол и не прячет этого'],'боль':['His pain gets to you: in that moment he is not acting','Тебя цепляет его боль: в этот момент он не играет'],'страх':['What gets you is rare: the moment he is scared himself','Тебя цепляет редкое: момент, когда страшно ему самому']};
+const DN={'драматичность':['high drama','надрыв'],'властность':['dominance','властность'],'загадочность':['mystery','загадочность'],'обаяние':['showy charm','обаяние напоказ'],'безумие':['madness','безумие'],'уязвимость':['weakness','слабость'],'дерзость':['insolence','наглость'],'хладнокровие':['coldness','холодность'],'улыбка':['the smile','улыбка'],'печаль':['sadness','печаль'],'злость':['anger','злость'],'боль':['pain','боль'],'страх':['fear','страх']};
+const WHO={'ds1':['DS1 Higgs is secrecy and control: a hood, a mask and a man who decided he is the particle of God','DS1 Higgs это закрытость и контроль: капюшон, маска и человек, который решил, что он частица бога'],'beach':['Beach Higgs is what is left without the armor: skin, blood and no mask at all','Beach Higgs это то, что осталось без брони: кожа, кровь и никакой маски'],'mecha':['Mecha Higgs is a performance: face paint, a mechanical body and rage he turned into a show','Mecha Higgs это спектакль: грим, механическое тело и злость, которую он превратил в шоу']};
+const SURE=2.6,HINT=2;
+const moods=r=>r.tr.filter(x=>MOOD.test(x.name)&&x.n>4);
+function portrait(r){
+ const m=moods(r),up=[...m].sort((a,b)=>b.z-a.z).filter(x=>x.z>=SURE&&x.n>=10).slice(0,2),dn=[...m].sort((a,b)=>a.z-b.z).find(x=>x.z<=-SURE&&x.n>=10);
+ const t=sure(r)>0?[T(...WHO[r.vs[0].k])]:[T('No single winner yet, you are drawn to more than one version','Одного победителя пока нет, тебя тянет сразу к нескольким версиям')];
+ up.forEach(x=>t.push(T(...UP[x.name])));if(dn)t.push(T('And what barely works on you: ','А вот что почти не работает: ')+T(...DN[dn.name]));
+ if(!up.length&&!dn)t.push(T('No solid pattern in emotions yet. Either it is Higgs himself, or there is not enough data: runs add up, and the picture gets clearer','По эмоциям уверенного вывода пока нет. Либо дело в самом Хиггсе, либо мало данных: прохождения складываются, и картина станет четче'));
+ if(r.ph.length&&r.vi.length&&r.ph[0].k!==r.vi[0].k&&r.ph[0].y-r.ph[1].y>=1.6*Math.sqrt(r.ph[0].n*.75)&&r.vi[0].y-r.vi[1].y>=1.6*Math.sqrt(r.vi[0].n*.75))t.push(T(`Curious: ${r.ph[0].name} wins in photos, but ${r.vi[0].name} wins in motion`,`Любопытно: на фото побеждает ${r.ph[0].name}, а в движении ${r.vi[0].name}`));
+ return t;
+}
+function champs(){let o=s.b;const c=[];for(const [,n] of plan(s)){o+=n;if(n===1&&s.d[o-1]&&s.w[o-1]!=null){let f=s.d[o-1][s.w[o-1]];if(WEAK.has(f)){const v=by[f].v,l=[...won(s.b,s.d.length).reverse(),...won(0,s.b)].filter(q=>by[q].k==='p'&&!WEAK.has(q));f=l.find(q=>by[q].v===v)||l[0]||f}c.push(by[f])}}return c}
+function result(){
+ const r=stats(),h=head(r),n=log().length;
+ $('rt').textContent=h[0];$('rs').textContent=h[1];ring(r);report(r);
+ $('sw').hidden=n<2;$('s2').textContent=T(`All runs (${n})`,`Все прохождения (${n})`);$('s1').setAttribute('aria-pressed',!all);$('s2').setAttribute('aria-pressed',all);
+ const c=champs();$('duo').parentNode.hidden=!c.length;
+ $('duo').innerHTML=c.map(p=>`<figure style="--a:${p.a};--y:${p.a<.8&&POS[p.f]?Math.round(Math.max(0,Math.min(1,(POS[p.f][1]/p.a-.525)/(1/p.a-1.25)))*100):50}%"${p.a<.8?' class="tall"':''}>${media(p)}<figcaption class="dim sm">${p.k==='v'?T('Video','Видео'):T('Photo','Фото')}, ${V[p.v][0]}</figcaption></figure>`).join('');
+ $('duo').querySelectorAll('video').forEach(v=>{v.muted=true;v.play().catch(()=>{})});
+ $('tx').innerHTML=portrait(r).map(x=>`<p>${x}</p>`).join('');
+ $('h2h').innerHTML=r.h2h.map(h=>`<div class="m"><div><span>${h.a[0]} ${h.x}</span><span>${h.y} ${h.b[0]}</span></div><i style="display:flex"><b style="width:${pc(h.x,h.x+h.y)}%;background:${h.a[1]}"></b><b style="flex:1;background:${h.b[1]}"></b></i></div>`).join('');
+ $('pv').innerHTML=r.ph.length&&r.vi.length?['ph','vi'].map(k=>`<p style="margin-top:8px"><strong>${k==='ph'?T('In photos','На фото'):T('In videos','В видео')}:</strong> ${r[k].map(x=>`${x.name} ${pc(x.y,x.n)}%`).join(', ')}</p>`).join(''):'';
+ // коллаж: у каждого кадра одна эмоция, самая сильная из выбранных
+ const em=moods(r).filter(x=>x.n>=6&&x.y/x.n>.55).sort((a,b)=>sc(b)-sc(a)).slice(0,5),used=new Set(),grab=(x,n)=>{const l=[...new Set(r.R.map(g=>g.y).filter(p=>has(p,x.name)&&p.f in FACE&&!used.has(p.f)))].sort((a,b)=>p1(a,x.name)-p1(b,x.name)).slice(0,n);l.forEach(p=>used.add(p.f));return l.map(face).join('')},p1=(p,t)=>p.t.indexOf(t)+(p.k==='v'?.5:0);
+ $('main').hidden=!em.length;if(em.length){$('mt').textContent=T('You mostly go for: ','Чаще всего ты берешь: ')+tg(em[0].name);$('mf').innerHTML=grab(em[0],4)}
+ $('emo').parentNode.hidden=em.length<2;$('emo').innerHTML=em.slice(1).map(x=>`<div><h4>${cap(tg(x.name))}<span>${pc(x.y,x.n)}% <span class="dim">${of(x.y,x.n)}</span></span></h4><div class="strip">${grab(x,6)}</div></div>`).join('');
+ const st=r.tr.filter(x=>x.n>=10&&!x.only&&Math.abs(x.z)>=HINT).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z)),A=st.filter(x=>Math.abs(x.z)>=SURE).slice(0,6),Bh=st.filter(x=>Math.abs(x.z)<SURE).slice(0,2);
+ const line=x=>{const e=Math.round(x.eff*100),w=Math.min(Math.abs(e),50);return`<div class="d"><span>${cap(tg(x.name))}</span><span>${e>0?'+':''}${e}%</span><i><b style="${e>0?'left:50%':`left:${50-w}%`};width:${w}%;background:${e>0?'var(--ink)':'var(--red)'}"></b></i><small class="dim">${e>0?T('you pick it more than expected','берешь чаще, чем можно ждать'):T('you pick it less than expected','берешь реже, чем можно ждать')}: ${of(x.y,x.n)}</small></div>`};
+ $('find').innerHTML=(A.length?A.map(line).join(''):'')+(Bh.length?`<p class="dim" style="margin-top:12px">${T('A hint worth checking','Намек, который стоит проверить')}: ${Bh.map(x=>`${tg(x.name)} ${x.z>0?T('attracts you','тянет'):T('puts you off','отталкивает')}`).join(', ')}</p>`:'');$('find').parentNode.hidden=$('inf').hidden=!(A.length+Bh.length);
+ const cn=r.con.filter(c=>c.up||c.dn);$('con').parentNode.hidden=!cn.length;$('con').closest('section').hidden=!cn.length&&$('find').parentNode.hidden;
+ $('con').innerHTML=cn.map(c=>`<p><strong>${c.v.name}</strong><br>${c.up?`${T('at his best','лучше всего')}: ${tg(c.up.t)}, ${T('won','выиграно')} ${of(c.up.y,c.up.n)}`:''}${c.up&&c.dn?'<br>':''}${c.dn?`${T('at his weakest','слабее всего')}: ${tg(c.dn.t)}, ${T('won','выиграно')} ${of(c.dn.y,c.dn.n)}`:''}</p>`).join('');
+ $('cardbox').hidden=true;
+}
+// Раскладка: в ряд или столбцом, смотря где кадры крупнее. Площадь у обоих одинаковая, ничего не обрезается
+// Где на вертикальных фото лицо, в процентах: имя:x:y
+const AT=Object.fromEntries('mecha1:42:48 ds1-1:64:45 ds1-2:52:48 beach1:53:41 beach2:53:38 mecha2:49:45 mecha3:50:48 mecha4:45:27 ds1-3:65:48 ds1-4:40:15 ds1-5:52:42 ds1-10:50:38 ds1-11:49:19 beach3:50:48 mecha11:50:28 mecha12:47:24 mecha14:50:28 mecha16:42:26 beach6:36:16 beach8:50:44 beach10:42:50 beach11:55:46 ds1-14:52:36 ds1-15:50:38 beach12:35:22 beach14:75:32 mecha27:35:16 mecha30:75:15 ds1-16:55:40 ds1-17:60:35 ds1-18:50:34 mecha31:43:38 mecha33:52:42 ds1-21:40:29 mecha34:60:26 beach18:60:41 beach19:65:22 ds1-23:60:34 ds1-24:50:34 beach20:44:26 beach21:45:24'.split(' ').map(x=>{const q=x.split(':');return[q[0],[+q[1],+q[2]]]}));
+function fit(){
+ if(!on())return;
+ const [a,b]=s.d[s.i].map(f=>by[f].a),W=$('duel').clientWidth,H=$('duel').clientHeight,g=W<600?6:12,q=Math.sqrt;
+ // Телефон, оба кадра вертикальные: два одинаковых рядом. С боков уходит не больше 28%, лицо остается в центре
+ if(W<600&&H>W&&Math.max(a,b)<1.1){
+  const w=(W-g)/2,h=Math.min(H,w/(.72*Math.max(a,b))),lim=v=>Math.min(100,Math.max(0,v));$('duel').className='';
+  [['a',a,0],['b',b,1]].forEach(([id,x,i])=>{const el=$(id),m=el.querySelector('img'),[fx,fy]=AT[s.d[s.i][i]]||[50,40],k=Math.max(w/x,h),dx=k*x-w,dy=k-h;el.style.width=w+'px';el.style.height=h+'px';if(m)m.style.objectPosition=`${dx>1?lim((fx/100*k*x-w/2)/dx*100):50}% ${dy>1?lim((fy/100*k-h*.42)/dy*100):50}%`});
+  return}
+ if(W<600&&H>W&&Math.min(a,b)>1.1&&W/a+W/b+g<=H){$('duel').className='col';[['a',a],['b',b]].forEach(([id,x])=>{$(id).style.width=W+'px';$(id).style.height=Math.round(W/x)+'px'});return}
+ const row=Math.min((W-g)/(q(a)+q(b)),H*q(a),H*q(b)),col=Math.min((H-g)/(1/q(a)+1/q(b)),W/q(a),W/q(b)),t=Math.max(row,col);
+ $('duel').className=col>row?'col':'';
+ [['a',a],['b',b]].forEach(([id,x])=>{$(id).style.width=Math.floor(t*q(x))+'px';$(id).style.height=Math.floor(t/q(x))+'px'});
+}
+new ResizeObserver(fit).observe($('duel'));
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// Первый экран: по три крупных фото на Хиггса. Числа: где на фото лицо, 0..1
+const SHOW=[['ds1','DS1 Higgs',[["ds1-16", 0.55, 0.4], ["ds1-6", 0.6, 0.62], ["ds1-14", 0.53, 0.36]]],['beach','Beach Higgs',[["beach11", 0.55, 0.46], ["beach10", 0.42, 0.5], ["beach8", 0.5, 0.44]]],['mecha','Mecha Higgs',[["mecha31", 0.43, 0.39], ["mecha14", 0.5, 0.28], ["mecha11", 0.5, 0.28]]]];
+$('tri').innerHTML=SHOW.map(x=>`<div class="pane" style="--c:${V[x[0]][1]}"><span>${x[1]}</span>${x[2].map((p,i)=>`<img src="img/hero-${p[0]}.jpg" alt="" class="${i?'':'on'}">`).join('')}</div>`).join('');
+const panes=[...$('tri').children].map((el,i)=>({el,at:0,im:[...el.querySelectorAll('img')].map((m,j)=>({m,x:SHOW[i][2][j][1],y:SHOW[i][2][j][2]}))}));
+// Лицо держим по центру полосы и выше названия, какой бы ширины она ни была
+const aim=p=>{const W=p.el.clientWidth,H=p.el.clientHeight,lim=v=>Math.min(100,Math.max(0,v));p.im.forEach(({m,x,y})=>{const w=m.naturalWidth,h=m.naturalHeight;if(!w||!H)return;const k=Math.max(W/w,H/h),a=w*k-W,b=h*k-H;m.style.objectPosition=`${a>1?lim((x*w*k-W/2)/a*100):50}% ${b>1?lim((y*h*k-H*.46)/b*100):0}%`})};
+const ro2=new ResizeObserver(e=>panes.forEach(aim));panes.forEach(p=>{ro2.observe(p.el);p.im.forEach(q=>{q.m.onload=()=>aim(p)});aim(p)});
+let live=false,tm=0,turn=0;
+const step=()=>{const p=panes[turn++%3];p.im[p.at].m.className='';p.at=(p.at+1)%p.im.length;p.im[p.at].m.className='on'};
+function intro(on){if(on===live)return;live=on;clearInterval(tm);if(on&&!calm.matches)tm=setInterval(step,2600)}
+function draw(f){
+ const st=s.i<0,pk=!st&&!!s.pk,end=!st&&!pk&&s.i>=s.d.length;
+ $('start').hidden=!st;if(st){const n=log().length;$('mine').hidden=!n;$('mine').textContent=n>1?`Past results (${n})`:'Past results'}$('quiz').hidden=st||end||pk;$('pick').hidden=!pk;if(pk)picker();$('res').hidden=!end;$('foot').hidden=!end;$('lg').hidden=!st&&!end;intro(st);
+ if(!st&&!end&&!pk){
+  const x=s.d[s.i].map(f=>by[f]),k=x[0].k,t=s.i<s.b?null:stage(s.i);
+  
+  $('a').innerHTML=media(x[0]);$('b').innerHTML=media(x[1]);
+  fit();
+  $('duel').querySelectorAll('video').forEach(v=>{v.muted=true;v.play().catch(()=>{})});
+  $('bar').firstChild.style.width=(s.i+1)/total(s)*100+'%';$('bar').setAttribute('aria-label',`${T('Duel','Дуэль')} ${of(s.i+1,s.d.length)}`);
+  $('lab').textContent=!t?`${String(s.i+1).padStart(2,'0')} / ${s.b}`:T(`${k==='v'?'Video':'Photo'} ${{4:'quarterfinal',2:'semifinal',1:'final'}[t.n]}`,`${{4:'Четвертьфинал',2:'Полуфинал',1:'Финал'}[t.n]} ${k==='v'?'видео':'фото'}`)+(t.n>1?`, ${of(t.at+1,t.n)}`:'');$('back').textContent=s.i?T('Back','Назад'):T('Home','В начало');
+  s.d.slice(s.i+1,s.i+3).flat().forEach(f=>{const p=by[f];if(p.k==='p')new Image().src=src(p);else fetch(src(p)).catch(()=>{})});
+ }else $('duel').querySelectorAll('button').forEach(b=>b.innerHTML='');
+ if(end){result();if(f)$('rt').focus({preventScroll:true})}
+ if(f)scrollTo(0,0);
+}
+let busy=false;
+const pick=v=>{
+ if(!on()||busy)return;const go=()=>{busy=false;$('duel').classList.remove('go1');$('a').className=$('b').className='';s.w[s.i]=v;s.i++;if(s.i>=s.d.length)finals();if(!s.pk&&s.i>=s.d.length){all=false;save()}keep();draw(1)};
+ if(calm.matches)return go();busy=true;$(v?'b':'a').className='won';$(v?'a':'b').className='lost';setTimeout(go,280);
+};
+// Экран выбора финалистов
+let sel=[];
+const clip=p=>{const i=VI.findIndex(x=>x.f===p.f),x=i%9,y=i/9|0;return`background:url(clips.jpg) ${x/8*100}% ${y/8*100}%/900% 900%`};
+function picker(){
+ const v=s.pk==='v',N=need();sel=sel.filter(f=>by[f].k===s.pk);
+ $('ph').textContent=T(`Pick ${N} ${v?'videos':'photos'} for the final`,`Отметь ${N} ${v?'видео':'фото'} для финала`);
+ $('grid').innerHTML=winners(s.pk).map(f=>{const p=by[f];return`<button data-f="${f}" aria-pressed="${sel.includes(f)}" aria-label="${V[p.v][0]}" style="--a:${p.a};${v?clip(p):''}">${v?'':`<img src="${src(p)}" alt="">`}</button>`}).join('');
+ count();
+}
+function count(){const N=need();$('pn').textContent=of(sel.length,N);$('ok').disabled=sel.length!==N;$('grid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',sel.includes(b.dataset.f)))}
+const go=(m,q)=>{s=fresh(m,q);all=false;keep();draw(1)};
+$('all').onclick=()=>go('a');$('mine').onclick=e=>{e.preventDefault();const l=log(),x=l.at(-1);s={...x,t:3,sd:{},pk:null,i:x.d.length};all=l.length>1;draw(1)};$('again').onclick=()=>go('a');
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;if(sel.includes(f))sel=sel.filter(x=>x!==f);else if(sel.length<need())sel.push(f);count()};
+$('rnd').onclick=()=>{sel=[...sel,...mix(winners(s.pk).filter(f=>!sel.includes(f)))].slice(0,need());count()};
+$('ok').onclick=()=>{if(sel.length!==need())return;s.sd[s.pk]=sel;s.pk=null;sel=[];finals();keep();draw(1)};
+$('a').onclick=()=>pick(0);$('b').onclick=()=>pick(1);$('back').onclick=$('pb').onclick=()=>{if(busy)return;undo();keep();draw(1)};
+$('home').onclick=()=>{s={d:[],r:[],w:[],i:-1};keep();draw(1)};$('s1').onclick=()=>{all=false;result()};$('s2').onclick=()=>{all=true;result()};
+addEventListener('keydown',e=>{if(e.repeat||!on())return;const v=/^Arrow(Right|Down)$/.test(e.key)?1:/^Arrow(Left|Up)$/.test(e.key)?0:-1;if(v>=0){e.preventDefault();pick(v)}});
+// Карточка 1080x1350. POS: где на фото лицо, чтобы оно не ушло за край
+const POS={'mecha1':[0.42,0.48],'ds1-1':[0.64,0.45],'ds1-2':[0.52,0.48],'beach1':[0.53,0.41],'beach2':[0.53,0.38],'mecha2':[0.49,0.45],'mecha3':[0.50,0.48],'mecha4':[0.45,0.27],'ds1-3':[0.65,0.47],'ds1-4':[0.40,0.15],'ds1-5':[0.53,0.42],'ds1-6':[0.60,0.62],'ds1-7':[0.66,0.47],'ds1-8':[0.52,0.30],'ds1-9':[0.45,0.33],'ds1-10':[0.50,0.38],'ds1-11':[0.49,0.19],'beach3':[0.50,0.47],'beach4':[0.46,0.38],'beach5':[0.46,0.52],'mecha5':[0.47,0.38],'mecha6':[0.67,0.40],'mecha7':[0.47,0.36],'mecha8':[0.45,0.24],'mecha9':[0.43,0.40],'mecha10':[0.72,0.27],'mecha11':[0.50,0.28],'mecha12':[0.47,0.24],'mecha13':[0.39,0.23],'mecha14':[0.50,0.28],'mecha15':[0.52,0.45],'mecha16':[0.42,0.26],'mecha18':[0.68,0.43],'mecha19':[0.62,0.30],'mecha22':[0.72,0.42],'mecha23':[0.53,0.43],'beach6':[0.36,0.17],'beach7':[0.35,0.42],'beach8':[0.50,0.44],'beach9':[0.40,0.17],'beach10':[0.42,0.50],'beach11':[0.55,0.46],'ds1-12':[0.40,0.16],'ds1-13':[0.58,0.53],'ds1-14':[0.53,0.36],'ds1-15':[0.50,0.38],'beach12':[0.35,0.21],'beach13':[0.55,0.23],'beach14':[0.75,0.32],'mecha26':[0.66,0.29],'mecha27':[0.35,0.16],'mecha30':[0.75,0.15],'ds1-16':[0.55,0.40],'ds1-17':[0.60,0.35],'ds1-18':[0.50,0.34],'mecha31':[0.43,0.39],'mecha32':[0.39,0.23],'ds1-19':[0.50,0.38],'ds1-20':[0.49,0.42],'beach15':[0.57,0.50],'beach16':[0.54,0.28],'mecha33':[0.53,0.42],'ds1-21':[0.40,0.29],'mecha34':[0.60,0.26],'beach17':[0.52,0.38],'ds1-22':[0.53,0.37],'beach18':[0.60,0.41],'beach19':[0.65,0.23],'ds1-23':[0.60,0.34],'mecha35':[0.36,0.17],'mecha38':[0.61,0.24],'ds1-24':[0.50,0.33],'ds1-25':[0.53,0.48],'mecha40':[0.56,0.40],'beach20':[0.44,0.26],'beach21':[0.45,0.23],'beach22':[0.51,0.50],'beach23':[0.56,0.47],'beach24':[0.50,0.25],'beach25':[0.47,0.23],'beach26':[0.48,0.27],'beach27':[0.31,0.30],'beach28':[0.60,0.32],'beach29':[0.72,0.39],'beach30':[0.70,0.28],'ds1-26':[0.51,0.59],'ds1-27':[0.56,0.50],'ds1-28':[0.60,0.57],'ds1-29':[0.38,0.40],'ds1-30':[0.18,0.25]};
+let cardBlob=null,saver=null;
+const pic=async u=>createImageBitmap(await (await fetch(u)).blob()),css=v=>getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim();
+async function drawCard(){
+ const r=stats(),F='"Inter Tight","Helvetica Neue",Arial,sans-serif',c=document.createElement('canvas');c.width=1080;c.height=1350;
+ await Promise.all([200,300,400].map(w=>document.fonts.load(`${w} 40px "Inter Tight"`,'Хиггс'))).catch(()=>{});
+ const x=c.getContext('2d'),win=r.vs[0],tie=r.vs[1].y===win.y,ch=[...champs(),...won(s.b,s.d.length).reverse().filter(f=>!WEAK.has(f)).map(f=>by[f]),...r.R.map(g=>g.y).filter(p=>!WEAK.has(p.f)),...P.filter(p=>!WEAK.has(p.f))].find(p=>p&&p.k==='p'&&(tie||p.v===win.k));
+ x.fillStyle='#000';x.fillRect(0,0,1080,1350);
+ const H=820,m=await pic(src(ch)),[fx,fy]=POS[ch.f]||[.5,.4],k=Math.max(1080/m.width,H/m.height),w=1080/k,h=H/k,lim=(v,a)=>Math.max(0,Math.min(v,a));
+ x.drawImage(m,lim(fx*m.width-w/2,m.width-w),lim(fy*m.height-h*.42,m.height-h),w,h,0,0,1080,H);
+ let g=x.createLinearGradient(0,H-420,0,H);g.addColorStop(0,'#0000');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,H-420,1080,421);
+ g=x.createLinearGradient(0,0,0,170);g.addColorStop(0,'#0006');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,1080,170);
+ const t=(s,X,Y,f,col,al='left',max)=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(s,X,Y,max)},ink='#f5f5f7',dim='#8e8e93';
+ 
+ x.fillStyle='#fff';[[40,40,1,1],[1040,40,-1,1]].forEach(([a,b,p,q])=>{x.fillRect(a,b,46*p,2*q);x.fillRect(a,b,2*p,46*q)});[[40,1326,1,-1],[1040,1326,-1,-1]].forEach(([a,b,p,q])=>{x.fillRect(a,b,46*p,2*q);x.fillRect(a,b,2*p,46*q)});
+ t(tie?T('My answer','Мой ответ'):sure(r)>0?T('My poison','Меня цепляет'):T('Slightly ahead','Чуть впереди'),60,H-104,`400 34px ${F}`,dim);
+ t(tie?T('Can\'t choose','Не могу выбрать'):win.name,56,H+2,`300 112px ${F}`,ink,'left',968);
+ let X=60;const W=960,Y=H+54;r.vs.forEach(v=>{const q=v.y/r.R.length*W;if(!q)return;x.fillStyle=css(v.c);x.fillRect(X,Y+20,Math.max(q-6,2),6);X+=q});
+ r.vs.forEach((v,i)=>{const L=60+i*330;x.fillStyle=css(v.c);x.beginPath();x.arc(L+9,Y+87,9,0,7);x.fill();t(`${V[v.k][0].replace(' Higgs','')} ${pc(v.y,r.R.length)}%`,L+36,Y+98,`400 32px ${F}`,ink)});
+ const em=moods(r).filter(q=>q.n>=6&&q.y/q.n>.55).sort((a,b)=>sc(b)-sc(a))[0];
+ let l=em?[...new Set(r.R.map(g=>g.y).filter(p=>has(p,em.name)&&p.f in FACE))]:[];l=l.sort((a,b)=>(a.t.indexOf(em.name)+(a.k==='v'?.5:0))-(b.t.indexOf(em.name)+(b.k==='v'?.5:0))).slice(0,5);
+ if(l.length){const f=await pic('faces.jpg'),S=f.width/10,G=12,z=(960-G*4)/5;t(T('I mostly go for: ','Чаще всего выбираю: ')+tg(em.name),60,H+222,`400 32px ${F}`,ink);
+  l.forEach((p,i)=>{const q=FACE[p.f],a=60+i*(z+G);x.drawImage(f,q%10*S,(q/10|0)*S,S,S,a,H+246,z,z);x.fillStyle=css(V[p.v][1]);x.fillRect(a,H+246+z-5,z,5)})}
+ t('Which Higgs is yours',64,1296,`400 28px ${F}`,ink);t('@xcamiel_ on X',1016,1296,`400 28px ${F}`,dim,'right');
+ return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('blob')),'image/png'));
+}
+const HOW=()=>T('Press and hold the picture on a phone, or right-click it on a computer, to save it','Зажми картинку на телефоне или нажми правой кнопкой на компьютере, чтобы сохранить');
+$('share').onclick=async()=>{
+ const b=$('share');b.disabled=true;b.textContent=T('Drawing the card','Рисую карточку');
+ try{cardBlob=await drawCard();const R=new FileReader();R.onload=()=>{$('card').src=R.result;$('cardbox').hidden=false;$('cardbox').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'center'})};R.readAsDataURL(cardBlob);
+  labels();$('dl').hidden=!saver;$('cp').hidden=!self.ClipboardItem;$('cardmsg').textContent=saver?'':HOW()}
+ catch(e){console.error(e);b.textContent=T('That failed, try again','Не вышло, попробуй еще раз')}
+ b.disabled=false;
+};
+$('dl').onclick=()=>{labels();saver.save({filename:'my-higgs.png',data:cardBlob}).then(()=>{$('dl').textContent=T('Saved','Готово')}).catch(()=>{$('cardmsg').textContent=T('The download failed. ','Не скачалось. ')+HOW()})};
+$('cp').onclick=()=>{navigator.clipboard.write([new ClipboardItem({'image/png':cardBlob})]).then(()=>{$('cp').textContent=T('Copied','Скопировано')}).catch(()=>{$('cp').hidden=true;$('cardmsg').textContent=T('The browser blocked copying. ','Скопировать браузер не дал. ')+HOW()})};
+// Кнопки, которые меняют подпись по ходу дела
+function labels(){$('share').textContent=T('Share your result','Поделиться результатом');$('dl').textContent=T('Download picture','Скачать картинку');$('cp').textContent=T('Copy picture','Скопировать картинку')}
+function setLang(){
+ document.documentElement.lang=lang;labels();
+ document.querySelectorAll('[data-ru]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=e.dataset[lang]});
+ $('lg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+}
+$('lg').onclick=e=>{const l=e.target.dataset.l;if(!l||l===lang)return;lang=l;try{localStorage.setItem('higgs-lang',l)}catch{}setLang();draw()};
+saver={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),9000)}};
+setLang();draw();
+
+}</script>
+</body></html>
